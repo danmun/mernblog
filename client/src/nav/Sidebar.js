@@ -34,7 +34,7 @@ function Sidebar(props) {
                     className={classes.socialIcon}
                 />
                 <SocialIcon target="_blank" url="https://twitter.com/wanderingdnm" className={classes.socialIcon}/>
-                {/*<SocialIcon target="_blank" url="https://www.instagram.com/wandering.dnm/" className={classes.socialIcon}/>*/}
+                <SocialIcon target="_blank" url="https://www.instagram.com/wandering.dnm/" className={classes.socialIcon} bgColor="#E4405F"/>
             </div>
             <Divider />
 
