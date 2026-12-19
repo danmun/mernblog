@@ -21,8 +21,6 @@ import { checkLoggedIn } from "./api/auth";
 import PhotoViewer from "./gallery/PhotoViewer";
 import Button from "@material-ui/core/Button";
 import ArrowBack from "@material-ui/icons/ArrowBack";
-import CircularProgressButton from "./common/CircularProgressButton";
-import { Icon } from "@material-ui/core";
 import MfaManager from "./auth/MfaManager";
 
 export const PAGES = {
@@ -441,15 +439,6 @@ class App extends React.Component {
                                         >
                                             <ArrowBack />
                                         </Button>
-                                        <CircularProgressButton
-                                            loading={false} // change once implemented downloads
-                                            onClick={() =>
-                                                console.log("pressed download")
-                                            }
-                                        >
-                                            Download
-                                            <Icon>save</Icon>
-                                        </CircularProgressButton>
                                     </div>
                                 </PhotoViewer>
                             </SlideContainer>
