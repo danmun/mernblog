@@ -2,7 +2,6 @@ import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import Card from "@material-ui/core/Card";
 import CardActionArea from "@material-ui/core/CardActionArea";
-import CardActions from "@material-ui/core/CardActions";
 import CardContent from "@material-ui/core/CardContent";
 import CardMedia from "@material-ui/core/CardMedia";
 import Typography from "@material-ui/core/Typography";
@@ -10,31 +9,30 @@ import PropTypes from "prop-types";
 
 function Album(props) {
     const classes = useStyles();
-    let album = props.album;
+    const { album, onClick } = props;
     return (
         <Card className={classes.card}>
-            <CardActionArea>
+            {/* the whole tile is the click target, so keyboard and hover states cover all of it */}
+            <CardActionArea className={classes.action} onClick={onClick}>
                 <CardMedia
                     className={classes.media}
                     image={album.thumb}
                     title="Title"
                 />
-            </CardActionArea>
 
-            <CardContent style={{ flexGrow: 1 }}>
-                <Typography gutterBottom variant="h5" component="h2">
-                    {album.title}
-                    <br />
-                    <Typography color="textSecondary">
-                        {dateToStr(album.createdOn)}
+                <CardContent className={classes.content}>
+                    <Typography gutterBottom variant="h5" component="h2">
+                        {album.title}
+                        <br />
+                        <Typography color="textSecondary">
+                            {dateToStr(album.createdOn)}
+                        </Typography>
                     </Typography>
-                </Typography>
-                <Typography variant="body2" color="textSecondary" component="p">
-                    {album.description}
-                </Typography>
-            </CardContent>
-
-            <CardActions>{props.children}</CardActions>
+                    <Typography variant="body2" color="textSecondary" component="p">
+                        {album.description}
+                    </Typography>
+                </CardContent>
+            </CardActionArea>
         </Card>
     );
 }
@@ -53,13 +51,25 @@ const useStyles = makeStyles({
         display: "flex",
         flexDirection: "column",
     },
+    action: {
+        flexGrow: 1,
+        display: "flex",
+        flexDirection: "column",
+        alignItems: "stretch",
+        justifyContent: "flex-start",
+        textAlign: "left",
+    },
     media: {
         height: 280,
+    },
+    content: {
+        flexGrow: 1,
     },
 });
 
 Album.propTypes = {
     album: PropTypes.object,
+    onClick: PropTypes.func,
 };
 
 export default Album;

@@ -49,16 +49,7 @@ class Gallery extends React.Component {
 
     createAlbum(viewAlbum, album) {
         return (
-            <Album album={album}>
-                <div style={styles.albumThumb.button.container}>
-                    <Button
-                        onClick={() => viewAlbum("next", album)}
-                        size="small"
-                    >
-                        Explore
-                    </Button>
-                </div>
-            </Album>
+            <Album album={album} onClick={() => viewAlbum("next", album)} />
         );
     }
 
@@ -158,17 +149,6 @@ const styles = {
     },
     emptyList: {
         textAlign: "center",
-    },
-    albumThumb: {
-        button: {
-            container: {
-                width: "100%",
-                display: "flex",
-                flexDirection: "row",
-                justifyContent: "center",
-                alignItems: "center",
-            },
-        },
     },
     album: {
         buttons: {
