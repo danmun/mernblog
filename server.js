@@ -45,7 +45,9 @@ const helmetConfig = {
                 "*.googleusercontent.com",
                 "docs.google.com",
                 "wanderingblog.herokuapp.com",
-                "wanderingblog-playground.herokuapp.com"]
+                "wanderingblog-playground.herokuapp.com",
+                // S3 bucket hosting migrated post photos (ap-northeast-1)
+                "wanderingblog-632699415825-ap-northeast-1-an.s3.ap-northeast-1.amazonaws.com"]
         },
     },
 }
