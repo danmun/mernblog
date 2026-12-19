@@ -38,7 +38,18 @@ const update = async (req, res) => {
     }
 }
 
+// admin only (route is guarded by auth.enforce); deleting means the default icon is shown again
+const remove = async (req, res) => {
+    try {
+        await ProfilePicture.deleteOne({key: PICTURE_KEY});
+        res.send({image: null});
+    } catch (err) {
+        res.status(500).send(err);
+    }
+}
+
 module.exports = {
     read: read,
     update: update,
+    remove: remove,
 }

@@ -43,6 +43,7 @@ apiRouter.get(`${resourceRoutes.Album}/album`, auth.check, album.read);
 
 apiRouter.get('/profile-picture', profile.read);
 apiRouter.put('/profile-picture', auth.enforce, profile.update);
+apiRouter.delete('/profile-picture', auth.enforce, profile.remove);
 
 apiRouter.get('/seen', features.lastSeen);
 apiRouter.get('/getImgurClientId', auth.enforce, features.imgurClientId)

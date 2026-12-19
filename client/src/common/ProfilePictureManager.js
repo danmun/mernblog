@@ -1,8 +1,8 @@
 import React, { useState } from "react";
-import { Avatar, Grid, Typography } from "@material-ui/core";
+import { Avatar, Button, Grid, Typography } from "@material-ui/core";
 import CameraIcon from "@material-ui/icons/CameraAlt";
 import CircularProgressButton from "./CircularProgressButton";
-import { setProfilePicture } from "../api/profile";
+import { removeProfilePicture, setProfilePicture } from "../api/profile";
 import PropTypes from "prop-types";
 
 // size of the saved square picture in px; kept small so the data URL fits the server's limit
@@ -69,6 +69,7 @@ function ProfilePictureManager(props) {
     const [preview, setPreview] = useState(null);
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [message, setMessage] = useState("");
+    const [isRemoving, setIsRemoving] = useState(false);
 
     const onFileChosen = (event) => {
         const file = event.target.files[0];
@@ -94,6 +95,25 @@ function ProfilePictureManager(props) {
             .catch(() => {
                 setIsSubmitting(false);
                 setMessage("Could not save the picture.");
+            });
+    };
+
+    const remove = () => {
+        setIsRemoving(true);
+        setMessage("");
+        removeProfilePicture()
+            .then((res) => {
+                setIsRemoving(false);
+                if (res.success) {
+                    setPreview(null);
+                    props.onRemoved();
+                } else {
+                    setMessage(res.error || "Could not remove the picture.");
+                }
+            })
+            .catch(() => {
+                setIsRemoving(false);
+                setMessage("Could not remove the picture.");
             });
     };
 
@@ -125,16 +145,28 @@ function ProfilePictureManager(props) {
                     <Typography color="error">{message}</Typography>
                 </Grid>
             )}
+            {/* one action at a time: Save when a new image is chosen, otherwise Remove if one is saved */}
             <Grid item>
-                <CircularProgressButton
-                    loading={isSubmitting}
-                    disabled={!preview}
-                    onClick={save}
-                    variant="contained"
-                    style={preview ? styles.saveButton : undefined}
-                >
-                    Save
-                </CircularProgressButton>
+                {preview || !props.current ? (
+                    <CircularProgressButton
+                        loading={isSubmitting}
+                        disabled={!preview}
+                        onClick={save}
+                        variant="contained"
+                        style={preview ? styles.saveButton : undefined}
+                    >
+                        Save
+                    </CircularProgressButton>
+                ) : (
+                    <Button
+                        onClick={remove}
+                        disabled={isRemoving}
+                        color="secondary"
+                        variant="outlined"
+                    >
+                        Remove picture
+                    </Button>
+                )}
             </Grid>
         </Grid>
     );
@@ -143,6 +175,7 @@ function ProfilePictureManager(props) {
 ProfilePictureManager.propTypes = {
     current: PropTypes.string,
     onSaved: PropTypes.func.isRequired,
+    onRemoved: PropTypes.func.isRequired,
 };
 
 export default ProfilePictureManager;

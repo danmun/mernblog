@@ -74,6 +74,7 @@ class App extends React.Component {
         this.onLogout = this.onLogout.bind(this);
         this.openProfilePicture = this.openProfilePicture.bind(this);
         this.onProfilePictureSaved = this.onProfilePictureSaved.bind(this);
+        this.onProfilePictureRemoved = this.onProfilePictureRemoved.bind(this);
 
         this.readPost = this.readPost.bind(this);
         this.viewAlbumAndUpdateSlide = this.viewAlbumAndUpdateSlide.bind(this);
@@ -272,6 +273,13 @@ class App extends React.Component {
     onProfilePictureSaved(image) {
         this.setState({
             profilePicture: image,
+            modal: Modals.INITIAL(),
+        });
+    }
+
+    onProfilePictureRemoved() {
+        this.setState({
+            profilePicture: null,
             modal: Modals.INITIAL(),
         });
     }
@@ -597,6 +605,7 @@ class App extends React.Component {
                                 <ProfilePictureManager
                                     current={this.state.profilePicture}
                                     onSaved={this.onProfilePictureSaved}
+                                    onRemoved={this.onProfilePictureRemoved}
                                 />
                             )}
                             {modal.galleryCreation && (
