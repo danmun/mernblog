@@ -19,8 +19,4 @@ body.modal-open div.blurrable {
     -o-filter: blur(2px);
     -ms-filter: blur(2px);
     filter: blur(2px);
-
-    filter: url("http://wanderingblog.net/blur".svg#blur);
-
-    filter: progid:DXImageTransform.Microsoft.Blur(PixelRadius='2');
 }
