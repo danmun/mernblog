@@ -39,6 +39,8 @@ const helmetConfig = {
                 "i.imgur.com",
                 "localhost",
                 "drive.google.com",
+                // drive.google.com/uc?export=view now redirects here; CSP applies to redirect targets too
+                "drive.usercontent.google.com",
                 "chart.googleapis.com",
                 "*.googleusercontent.com",
                 "docs.google.com",
