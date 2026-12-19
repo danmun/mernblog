@@ -7,12 +7,13 @@ import AddPostIcon from "@material-ui/icons/AddCircle";
 import AddAlbumIcon from "@material-ui/icons/AddPhotoAlternate";
 import ExitToAppIcon from "@material-ui/icons/ExitToApp";
 import PhonelinkLock from "@material-ui/icons/PhonelinkLock";
+import ProfilePictureIcon from "@material-ui/icons/AccountCircle";
 import { logout } from "../api/auth";
 import PropTypes from "prop-types";
 
 function Menu(props) {
     const [mobile, setMobile] = useState(false);
-    const { createPost, createAlbum, onLogout, mfaSetup } = props;
+    const { createPost, createAlbum, onLogout, mfaSetup, setProfilePicture, profilePicture } = props;
 
     const handleNav = (page) => {
         setMobile(false);
@@ -53,6 +54,16 @@ function Menu(props) {
                             <AddAlbumIcon />
                         </IconButton>
                     )}
+                    {setProfilePicture && (
+                        <IconButton
+                            aria-label="set profile picture"
+                            edge="start"
+                            onClick={setProfilePicture}
+                            style={styles.colors.logout}
+                        >
+                            <ProfilePictureIcon />
+                        </IconButton>
+                    )}
                     {mfaSetup && (
                         <IconButton
                             aria-label="open drawer"
@@ -80,7 +91,7 @@ function Menu(props) {
                 mobileOpen={mobile}
                 dispose={() => setMobile(false)}
             >
-                <Sidebar navigator={handleNav} />
+                <Sidebar navigator={handleNav} profilePicture={profilePicture} />
             </ResponsiveDrawer>
         </React.Fragment>
     );
@@ -106,6 +117,8 @@ Menu.propTypes = {
     onLogout: PropTypes.func,
     navigator: PropTypes.func,
     mfaSetup: PropTypes.func,
+    setProfilePicture: PropTypes.func,
+    profilePicture: PropTypes.string,
 };
 
 export default Menu;

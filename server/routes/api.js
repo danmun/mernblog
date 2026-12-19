@@ -6,6 +6,7 @@ const about = require('../controllers/about');
 const album = require('../controllers/album');
 const features = require('../controllers/features');
 const user = require('../controllers/user');
+const profile = require('../controllers/profile');
 
 const auth = require('../middleware/auth')
 
@@ -39,6 +40,9 @@ apiRouter.put(resourceRoutes.About, auth.enforce, about.update);
 
 apiRouter.get(resourceRoutes.Album, auth.check, album.index);
 apiRouter.get(`${resourceRoutes.Album}/album`, auth.check, album.read);
+
+apiRouter.get('/profile-picture', profile.read);
+apiRouter.put('/profile-picture', auth.enforce, profile.update);
 
 apiRouter.get('/seen', features.lastSeen);
 apiRouter.get('/getImgurClientId', auth.enforce, features.imgurClientId)

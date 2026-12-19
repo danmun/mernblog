@@ -22,7 +22,7 @@ import LastSeen from "../common/LastSeen";
 
 function Sidebar(props) {
     const classes = useStyles();
-    const { navigator } = props;
+    const { navigator, profilePicture } = props;
 
     return (
         <div className={classes.sidebar}>
@@ -83,6 +83,7 @@ function Sidebar(props) {
                 {/* xs is NOT THE RIGHT WAY to center the items, but `alignItems` and `justify` don't work! */}
                 <Grid item xs={12}>
                     <Avatar
+                        src={profilePicture || undefined}
                         className={classes.bigAvatar}
                         onClick={() => navigator(PAGES.LOGIN)}
                     >
@@ -132,6 +133,7 @@ const useStyles = makeStyles(styles);
 
 Sidebar.propTypes = {
     navigator: PropTypes.func,
+    profilePicture: PropTypes.string,
 };
 
 export default withRouter(Sidebar);

@@ -22,6 +22,8 @@ import PhotoViewer from "./gallery/PhotoViewer";
 import Button from "@material-ui/core/Button";
 import ArrowBack from "@material-ui/icons/ArrowBack";
 import MfaManager from "./auth/MfaManager";
+import ProfilePictureManager from "./common/ProfilePictureManager";
+import { fetchProfilePicture } from "./api/profile";
 
 export const PAGES = {
     FEED: 1,
@@ -66,9 +68,12 @@ class App extends React.Component {
             refreshFeed: false,
             slideState: initialSlideState,
             modal: Modals.INITIAL(),
+            profilePicture: null, // data URL, null means the default person icon is shown
         };
 
         this.onLogout = this.onLogout.bind(this);
+        this.openProfilePicture = this.openProfilePicture.bind(this);
+        this.onProfilePictureSaved = this.onProfilePictureSaved.bind(this);
 
         this.readPost = this.readPost.bind(this);
         this.viewAlbumAndUpdateSlide = this.viewAlbumAndUpdateSlide.bind(this);
@@ -107,6 +112,9 @@ class App extends React.Component {
         checkLoggedIn().then((isAdmin) => {
             this.setState({ isAdmin: isAdmin });
         });
+        fetchProfilePicture()
+            .then((image) => this.setState({ profilePicture: image }))
+            .catch(() => {}); // keep the default icon if the picture can't be loaded
     }
 
     onLogout() {
@@ -255,6 +263,17 @@ class App extends React.Component {
 
     openMfaSetup() {
         this.setState({ modal: Modals.MFA_SETUP() });
+    }
+
+    openProfilePicture() {
+        this.setState({ modal: Modals.PROFILE_PICTURE() });
+    }
+
+    onProfilePictureSaved(image) {
+        this.setState({
+            profilePicture: image,
+            modal: Modals.INITIAL(),
+        });
     }
 
     submitAlbum(album) {
@@ -509,6 +528,8 @@ class App extends React.Component {
                         createPost={isAdmin && this.openCreatePost}
                         createAlbum={isAdmin && this.openCreateAlbum}
                         mfaSetup={isAdmin && this.openMfaSetup}
+                        setProfilePicture={isAdmin && this.openProfilePicture}
+                        profilePicture={this.state.profilePicture}
                     />
                 </div>
 
@@ -572,6 +593,12 @@ class App extends React.Component {
                                 />
                             )}
                             {modal.mfaSetup && <MfaManager />}
+                            {modal.profilePicture && (
+                                <ProfilePictureManager
+                                    current={this.state.profilePicture}
+                                    onSaved={this.onProfilePictureSaved}
+                                />
+                            )}
                             {modal.galleryCreation && (
                                 <CreateAlbum onCreate={this.submitAlbum} />
                             )}
@@ -661,6 +688,7 @@ class Modals {
     static TITLES = {
         CREATE_ALBUM: "Create an album",
         MFA_SETUP: "Set up 2-factor authentication",
+        PROFILE_PICTURE: "Set profile picture",
         POST_DELETION: "Are you sure you want to delete this post?",
         POST_MANAGER: [
             "Create a post",
@@ -705,6 +733,14 @@ class Modals {
             open: true,
             mfaSetup: true,
             title: this.TITLES.MFA_SETUP,
+        };
+    }
+
+    static PROFILE_PICTURE() {
+        return {
+            open: true,
+            profilePicture: true,
+            title: this.TITLES.PROFILE_PICTURE,
         };
     }
 
