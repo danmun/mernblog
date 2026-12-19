@@ -45,6 +45,7 @@ function dateToStr(date){
 
 const useStyles = makeStyles({
     card: {
+        width: "100%",
         maxWidth: 350,
         minWidth: 280,
     },

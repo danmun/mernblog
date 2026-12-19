@@ -84,7 +84,7 @@ class Gallery extends React.Component {
                     <SlideContainer>
                         {albums.map((album, albumi) => {
                             return (
-                                <Grid key={album.thumb} item>
+                                <Grid key={album.thumb} item style={{ width: 350, maxWidth: "100%" }}>
                                     {this.createAlbum(
                                         this.props.viewAlbum,
                                         album
