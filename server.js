@@ -7,6 +7,7 @@ const mongoose = require('mongoose');
 const cookieParser = require('cookie-parser');
 const api = require('./server/routes/api');
 const redirectIdBasedLinks = require('./server/middleware/redirects')
+const { serveWithMeta, postMeta, albumMeta } = require('./server/middleware/pageMeta');
 
 const storage = multer.diskStorage({
     destination: function (req, file, cb) {
@@ -73,11 +74,12 @@ app.set('json spaces', 2);
 app.use(redirectIdBasedLinks)
 app.use(helmet(helmetConfig));
 app.use('/api', api);
+// per-post and per-album <title>/description/OG/Twitter tags, so crawlers and link previews see the right page
+app.get('/post/:slug', serveWithMeta(postMeta));
+app.get('/gallery/album/:albumId/:imgIdx?', serveWithMeta(albumMeta));
 // should always be last route in this file
 // so that it catches non-api routes (e.g. request to load the spa)
-app.get("*", (req, res) => {
-    res.sendFile(path.join(__dirname, "client", "build", "index.html"));
-});
+app.get("*", serveWithMeta(async () => null));
 /**
  * START APP
  * @type {string}
