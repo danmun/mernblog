@@ -21,7 +21,7 @@ function Album(props) {
                 />
             </CardActionArea>
 
-            <CardContent>
+            <CardContent style={{ flexGrow: 1 }}>
                 <Typography gutterBottom variant="h5" component="h2">
                     {album.title}
                     <br />
@@ -48,6 +48,10 @@ const useStyles = makeStyles({
         width: "100%",
         maxWidth: 350,
         minWidth: 280,
+        // fill the grid cell so every card in a row is the same height
+        flex: 1,
+        display: "flex",
+        flexDirection: "column",
     },
     media: {
         height: 280,

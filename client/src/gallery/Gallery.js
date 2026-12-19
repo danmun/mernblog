@@ -81,10 +81,14 @@ class Gallery extends React.Component {
                     index={this.props.slideIndex}
                     style={styles.slides.container}
                 >
-                    <SlideContainer>
+                    <SlideContainer alignItems="stretch">
                         {albums.map((album, albumi) => {
                             return (
-                                <Grid key={album.thumb} item style={{ width: 350, maxWidth: "100%" }}>
+                                <Grid
+                                    key={album.thumb}
+                                    item
+                                    style={{ width: 350, maxWidth: "100%", display: "flex", flexDirection: "column" }}
+                                >
                                     {this.createAlbum(
                                         this.props.viewAlbum,
                                         album
