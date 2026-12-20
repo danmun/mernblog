@@ -1,3 +1,5 @@
+// load .env before any module reads process.env (SECRET is read at require time)
+require("dotenv").config();
 const express = require('express');
 const app = express();
 const helmet = require('helmet');
@@ -60,8 +62,6 @@ const upload = multer({
     storage: storage,
     fileFilter: fileFilter
 });
-
-require("dotenv").config();
 
 // NOTE: heroku filesystem is not persistent; not suitable for serving user uploaded content
 app.use(express.json()); // same as express.bodyParser

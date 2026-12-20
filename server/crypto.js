@@ -1,10 +1,6 @@
 const crypto = require("crypto");
 const algorithm = "aes256";
-const DEFAULT_SECRET = "not_so_secret";
-const SECRET = (process.env.SECRET || DEFAULT_SECRET).trim()
-if(SECRET === DEFAULT_SECRET){
-    console.error("!!!!!!!!!!!!!   Production server SECRET is not set in env   !!!!!!!!!!!!! - crypto.js")
-}
+const SECRET = require("./secret");
 
 /**
  * Encrypt the given text using the server secret.

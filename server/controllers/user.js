@@ -5,13 +5,9 @@ const twoFactor = require("node-2fa");
 const User = require('../../models/UserSchema');
 const MFAEnrolment = require('../../models/MFAEnrolment');
 const STRINGS = require('../../locale/en').STRINGS;
-const DEFAULT_SECRET = "not_so_secret";
-const SECRET = (process.env.SECRET || DEFAULT_SECRET).trim();
+const SECRET = require("../secret");
 const TOKEN_EXPIRY = (process.env.TOKEN_EXPIRY || "2h").trim();
 const MFA_APP_NAME = "MernBlog"
-if(SECRET === DEFAULT_SECRET){
-    console.error("!!!!!!!!!!!!!   Production server SECRET is not set in env   !!!!!!!!!!!!! - controllers/user.js")
-}
 
 const logout = (req, res) => {
     if(res.statusCode === 401){

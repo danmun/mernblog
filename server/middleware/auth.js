@@ -3,12 +3,7 @@ const User = require('../../models/UserSchema');
 const MFAEnrolment = require('../../models/MFAEnrolment');
 const twoFactor = require("node-2fa");
 const STRINGS = require('../../locale/en').STRINGS;
-const DEFAULT_SECRET = "not_so_secret"
-// TODO:CLEANUP read secret from file/config file/defaults file etc
-const SECRET = (process.env.SECRET || DEFAULT_SECRET).trim();
-if(SECRET === DEFAULT_SECRET){
-    console.error("!!!!!!!!!!!!!  Production server SECRET is not set in env   !!!!!!!!!!!!! - middleware/auth.js")
-}
+const SECRET = require("../secret");
 
 /**
  * Process a 2FA login attempt or challenge the user with 2FA if needed.
