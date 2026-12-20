@@ -301,13 +301,14 @@ class App extends React.Component {
     // can this be done in each of the routes? instead of one monolithic navigator?
     // e.g. in the function that is passed as render in the route, e.g. in renderBlog, renderGallery, etc...
     navigator(newPage) {
-        // could change push to ".replace" see if it makes a difference
-        this.props.history.push({ pathname: PAGES_URLS[newPage] });
         if (newPage === PAGES.LOGIN && this.state.isAdmin) {
             if (this.state.mobileOpen) this.setState({ mobileOpen: false });
             // we do not show login page when admin is logged in
+            // return before pushing the URL, so /login never shows in the address bar
             return;
         }
+        // could change push to ".replace" see if it makes a difference
+        this.props.history.push({ pathname: PAGES_URLS[newPage] });
 
         let { slideState, pageToShow } = this.state;
         // if click on link for the same page that we are already on
