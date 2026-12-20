@@ -1,6 +1,7 @@
 const Post = require('../../models/PostSchema').Post;
 const Album = require('../../models/AlbumSchema');
 const STRINGS = require('../../locale/en').STRINGS
+const { stringParam, objectIdParam } = require('../params')
 
 /**
  * Post controllers.
@@ -93,7 +94,10 @@ const readHelper = async (query, req, res) => {
  * @returns {NodeJS.Global.Promise<void>}
  */
 const readById = async (req, res) =>  {
-    const {id} = req.query;
+    const id = objectIdParam(req.query.id);
+    if (id === null) {
+        return res.status(400).send({error: STRINGS.INVALID_ID});
+    }
     const query = req.user ? {_id: id} : {_id: id, publishedAt: {$ne: null}};
     readHelper(query, req, res);
 }
@@ -105,7 +109,10 @@ const readById = async (req, res) =>  {
  * @returns {NodeJS.Global.Promise<void>}
  */
 const readBySlug = async (req, res) =>  {
-    const {slug} = req.query;
+    const slug = stringParam(req.query.slug);
+    if (slug === null) {
+        return res.status(400).send({error: STRINGS.INVALID_PARAM});
+    }
     const query = req.user ? {slug} : {slug: slug, publishedAt: {$ne: null}};
     readHelper(query, req, res);
 }
@@ -118,7 +125,11 @@ const readBySlug = async (req, res) =>  {
  * @returns {NodeJS.Global.Promise<void>}
  */
 const update = async (req, res) => {
-    const {id, draft} = req.query;
+    const id = objectIdParam(req.query.id);
+    if (id === null) {
+        return res.status(400).send({error: STRINGS.INVALID_ID});
+    }
+    const {draft} = req.query;
     // NOTE: query params are STRINGS!!
     // e.g. req.query.draft is not a boolean, it is a string, so !isDraft did not work
     const isDraft = draft === "true"
@@ -171,7 +182,10 @@ const update = async (req, res) => {
  * @returns {NodeJS.Global.Promise<void>}
  */
 const del = async (req, res) => {
-    const {id} = req.query;
+    const id = objectIdParam(req.query.id);
+    if (id === null) {
+        return res.status(400).send({error: STRINGS.INVALID_ID});
+    }
     Post.remove({ _id: id }, function(err) {
         if (!err) {
             res.send({

@@ -1,5 +1,6 @@
 const About = require('../../models/PostSchema').About;
 const STRINGS = require('../../locale/en').STRINGS
+const { objectIdParam } = require('../params');
 
 const create = async (req, res) => {
     const isDraft = req.query.draft === "true";
@@ -23,7 +24,11 @@ const read = async (req, res) => {
 }
 
 const update = async (req, res) => {
-    const {id, draft} = req.query;
+    const id = objectIdParam(req.query.id);
+    if (id === null) {
+        return res.status(400).send({error: STRINGS.INVALID_ID});
+    }
+    const {draft} = req.query;
     const isDraft = draft === "true";
     const {title, html, plaintext, displayEditDate, tags, date} = req.body;
 

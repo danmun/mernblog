@@ -27,6 +27,7 @@ const STRINGS = {
 
     SERVER_ERROR: 'Server error. Please try again later.',
     INVALID_ID: 'The provided ID is malformed.',
+    INVALID_PARAM: 'A request parameter is missing or malformed.',
     ITEM_NOT_FOUND: 'The requested item was not found.',
 
     MFA_ALREADY_ENROLLED: "You are already enrolled in 2FA.",

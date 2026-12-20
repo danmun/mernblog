@@ -1,4 +1,6 @@
 const Album = require('../../models/AlbumSchema');
+const STRINGS = require('../../locale/en').STRINGS
+const { objectIdParam } = require('../params');
 
 const index = async (req, res) => {
     // req.user is provided by auth middleware
@@ -14,7 +16,10 @@ const index = async (req, res) => {
 }
 
 const read = async (req, res) => {
-    const {id} = req.query
+    const id = objectIdParam(req.query.id);
+    if (id === null) {
+        return res.status(400).send({error: STRINGS.INVALID_ID});
+    }
     let query = req.user ? {_id: id} : {hidden: false, _id: id};
     let album = await Album.findOne(query);
     try {
