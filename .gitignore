@@ -11,10 +11,12 @@
 
 # production
 /build
+/client/build
 
 # misc
 dev_endpoints.js
 .DS_Store
+/.idea
 .env.local
 .env.development.local
 .env.test.local
