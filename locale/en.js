@@ -4,6 +4,7 @@ const STRINGS = {
     LOGOUT_SUCCESS: "Successfully logged out!",
     LOGIN_FAILURE : "Incorrect username or password.",
     LOGIN_SUCCESS: "Successfully logged in!",
+    LOGIN_RATE_LIMITED: "Too many failed login attempts for this user. Please try again later.",
     PASSWORD_FAILURE: "Incorrect password.",
 
     NEWPOST_SUCCESS: "Successfully posted to the feed!",

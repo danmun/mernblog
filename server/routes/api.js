@@ -9,6 +9,7 @@ const user = require('../controllers/user');
 const profile = require('../controllers/profile');
 
 const auth = require('../middleware/auth')
+const loginRateLimit = require('../middleware/loginRateLimit')
 
 const resourceRoutes = {
     Post: '/post',
@@ -17,7 +18,7 @@ const resourceRoutes = {
     MfaEnrolment: '/2fa'
 }
 
-apiRouter.post('/login', auth.process2fa, user.login);
+apiRouter.post('/login', loginRateLimit, auth.process2fa, user.login);
 apiRouter.get('/isAdmin', auth.check, user.isAdmin);
 apiRouter.get('/logout', auth.enforce, user.logout);
 
