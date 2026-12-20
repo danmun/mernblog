@@ -141,7 +141,10 @@ class Feed extends React.Component {
                 <React.Fragment>
                     {this.state.posts.map((post, posti) => {
                         const date = post.publishedAt
-                            ? new Date(post.publishedAt).toLocaleString("ja-JP")
+                            ? new Date(post.publishedAt).toLocaleString("ja-JP", {
+                                year: "numeric", month: "numeric", day: "numeric",
+                                hour: "2-digit", minute: "2-digit"
+                            })
                             : "DRAFT";
                         const style = post.publishedAt ? {} : { opacity: 0.5 };
                         const readLabel = post.publishedAt

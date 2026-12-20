@@ -42,7 +42,10 @@ let AlbumSchema = new mongoose.Schema({
 
 AlbumSchema.statics.fromRequest = function(userId, form, post){
     const {title, photos, hidden} = form.album;
-    const albumTitle = title ? title : new Date(post.publishedAt).toLocaleString()
+    const albumTitle = title ? title : new Date(post.publishedAt).toLocaleString(undefined, {
+        year: "numeric", month: "numeric", day: "numeric",
+        hour: "2-digit", minute: "2-digit"
+    })
     return {
             post: post._id,
             user: userId,

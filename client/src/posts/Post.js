@@ -220,7 +220,10 @@ class Post extends React.Component {
     }
 
     dateToStr(date) {
-        return new Date(date).toLocaleString("ja-JP");
+        return new Date(date).toLocaleString("ja-JP", {
+            year: "numeric", month: "numeric", day: "numeric",
+            hour: "2-digit", minute: "2-digit"
+        });
     }
 
     render() {
