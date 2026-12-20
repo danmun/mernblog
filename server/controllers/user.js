@@ -9,13 +9,20 @@ const SECRET = require("../secret");
 const TOKEN_EXPIRY = (process.env.TOKEN_EXPIRY || "2h").trim();
 const MFA_APP_NAME = "MernBlog"
 
-const logout = (req, res) => {
+const logout = async (req, res) => {
     if(res.statusCode === 401){
         res.status(401).send(STRINGS.LOGOUT_FAILURE);
-    }else{
-        // TODO:CLEANUP don't just clear the cookie, invalidate the token to prevent replay attack
-        res.clearCookie("token", { httpOnly: true }).status(200).send("Successfully logged out!");
+        return;
     }
+    try{
+        // bumping the version invalidates every token issued before this logout, not just the one sent here
+        await User.updateOne({_id: req.user._id}, {$inc: {tokenVersion: 1}});
+    }catch(err){
+        console.error(err);
+        res.status(500).send({message: STRINGS.SERVER_ERROR});
+        return;
+    }
+    res.clearCookie("token", { httpOnly: true }).status(200).send("Successfully logged out!");
 }
 
 const login = async (req, res) => {
@@ -30,7 +37,7 @@ const login = async (req, res) => {
                 res.status(401).json({message: STRINGS.LOGIN_FAILURE});
             } else {
                 // Issue token
-                const payload = { username, _id };
+                const payload = { username, _id, tokenVersion: user.tokenVersion || 0 };
                 const token = jwt.sign(payload, SECRET, {expiresIn: TOKEN_EXPIRY});
                 res.status(200).cookie('token', token, { httpOnly: true }).send({message: STRINGS.LOGIN_SUCCESS});
             }

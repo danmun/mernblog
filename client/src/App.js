@@ -127,9 +127,8 @@ class App extends React.Component {
         });
         this.props.history.push({ pathname: PAGES_URLS[PAGES.FEED] });
         // TODO: add logout success/fail message/alertbox
-        // if user saved token from the cookie previously outside browser, they can still use it to access their session
-        // would be nice to be able to invalidate the token server side
-        // this is logout() in auth.js (success is its return value)
+        // logout() in auth.js also invalidates the token server side (the user's tokenVersion is bumped)
+        // (success is its return value)
     }
 
     readPost(newDirection, post) {

@@ -5,7 +5,9 @@ const saltRounds = 10;
 
 const UserSchema = new mongoose.Schema({
     username: { type: String, required: true, unique: true },
-    password: { type: String, required: true }
+    password: { type: String, required: true },
+    // incremented on logout; tokens carry the version they were issued with and are rejected once it changes
+    tokenVersion: { type: Number, default: 0 }
 });
 
 UserSchema.pre('save', function(next) {
