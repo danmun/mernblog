@@ -114,7 +114,11 @@ const verify2fa = async (req, res, next) => {
  * @param next request chain progressor
  */
 const check = (req, res, next) => {
-    verifyToken(parseToken(req), (user) => {
+    verifyToken(parseToken(req), (user, err) => {
+        if(err){
+            res.status(503).send({message: STRINGS.SERVER_ERROR});
+            return;
+        }
         req.user = user;
         next();
     })
@@ -129,8 +133,10 @@ const check = (req, res, next) => {
  * @param next
  */
 const enforce = (req, res, next) => {
-    verifyToken(parseToken(req), (user) => {
-        if(user){
+    verifyToken(parseToken(req), (user, err) => {
+        if(err){
+            res.status(503).send({message: STRINGS.SERVER_ERROR});
+        }else if(user){
             req.user = user;
             next();
         }else{
@@ -143,29 +149,44 @@ const enforce = (req, res, next) => {
  * Verifies the given token.
  * Calls back with the user described in the token, or with null if the token is invalid.
  * @param token the auth token present in the request, if any
- * @param callback function to execute upon validating the token, expects user or null as argument
+ * @param callback function to execute upon validating the token, called with (user or null, error or undefined).
+ *        error is set only when the database lookup failed, so callers can tell that apart from an invalid token
  */
-const verifyToken = (token, callback) => {
-    if(token){
-        jwt.verify(token, SECRET, (err, decoded) => {
-            if (err) {
-                callback(null);
-            } else {
-                const {_id, username} = decoded;
-                const user = {_id, username};
-                callback(user);
-            }
-        });
+const verifyToken = async (token, callback) => {
+    if(!token){
+        callback(null);
+        return;
+    }
+    let decoded;
+    try{
+        // pin the algorithm so verification doesn't depend on library defaults
+        decoded = jwt.verify(token, SECRET, {algorithms: ['HS256']});
+    }catch(err){
+        callback(null);
+        return;
+    }
+
+    // the token is only valid while its version matches the user's current version (bumped on logout)
+    let current;
+    try{
+        current = await User.findById(decoded._id, 'tokenVersion');
+    }catch(err){
+        // a database failure is not the same as an invalid token: report it so callers can answer 503
+        console.error(err);
+        callback(null, err);
+        return;
+    }
+    if(current && (current.tokenVersion || 0) === (decoded.tokenVersion || 0)){
+        const {_id, username} = decoded;
+        callback({_id, username});
     }else{
         callback(null);
     }
 }
 
+// only the httpOnly cookie is read, so tokens in the query string, body or headers (which can end up in logs or history) are ignored
 const parseToken = (request) => {
-    return request.body.token ||
-        request.query.token ||
-        request.headers['x-access-token'] ||
-        request.cookies.token;
+    return request.cookies.token;
 }
 
 module.exports = {
